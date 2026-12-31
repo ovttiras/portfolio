@@ -76,7 +76,7 @@
             conference: "Конференция",
             empty: "Ничего не найдено. Попробуйте другой запрос или фильтр.",
             loadError: "Не удалось загрузить список публикаций.",
-            revStats: [["reviews", "подтверждённых рецензий"], ["journals", "журналов"], ["top", "для SAR and QSAR in Environmental Research"], ["since", "начало рецензирования"]],
+            revStats: [["reviews", (n) => `подтверждённ${plural(n, "ая рецензия", "ые рецензии", "ых рецензий")}`], ["journals", (n) => plural(n, "журнал", "журнала", "журналов")], ["top", "для SAR and QSAR in Environmental Research"], ["since", "начало рецензирования"]],
             revIntro: "Рецензент международных журналов по хемоинформатике, QSAR-моделированию, токсикологии, биоинформатике и разработке лекарств.",
             revCount: (n) => `${n} ${plural(n, "рецензия", "рецензии", "рецензий")}`,
             revSource: "Подтверждено в",
@@ -287,7 +287,7 @@
         const max = Math.max(...journals.map((j) => j.count));
         const values = { reviews: total, journals: journals.length, top: max, since: reviews.since };
         $(".rev-stats").innerHTML = t("revStats")
-            .map(([key, label]) => `<div class="pub-stat"><b>${values[key]}</b><span>${escapeHtml(label)}</span></div>`)
+            .map(([key, label]) => `<div class="pub-stat"><b>${values[key]}</b><span>${escapeHtml(typeof label === "function" ? label(values[key]) : label)}</span></div>`)
             .join("");
         $(".rev-intro").textContent = t("revIntro");
         $(".rev-list").innerHTML = journals
@@ -333,7 +333,7 @@
             years: `${Math.min(...years)}–${Math.max(...years)}`
         };
         $(".talk-stats").innerHTML = t("talkStats")
-            .map(([key, label]) => `<div class="pub-stat"><b>${values[key]}</b><span>${escapeHtml(label)}</span></div>`)
+            .map(([key, label]) => `<div class="pub-stat"><b>${values[key]}</b><span>${escapeHtml(typeof label === "function" ? label(values[key]) : label)}</span></div>`)
             .join("");
         section.querySelector('[data-count="talks"]').textContent = talks.length;
 

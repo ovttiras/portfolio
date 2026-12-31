@@ -7,7 +7,7 @@
   "journals": [
     {
       "name": "SAR and QSAR in Environmental Research",
-      "count": 11,
+      "count": 12,
       "url": "https://www.tandfonline.com/journals/gsar20",
       "if": null,
       "quartile": "Q2",
@@ -23,7 +23,7 @@
     },
     {
       "name": "Molecular Diversity",
-      "count": 5,
+      "count": 6,
       "url": "https://link.springer.com/journal/11030",
       "if": null,
       "quartile": "Q2",
@@ -31,7 +31,7 @@
     },
     {
       "name": "Scientific Reports",
-      "count": 5,
+      "count": 7,
       "url": "https://www.nature.com/srep/",
       "if": null,
       "quartile": "Q1",
@@ -165,6 +165,14 @@
       "name": "Russian Journal of General Chemistry",
       "count": 1,
       "url": "https://link.springer.com/journal/11176",
+      "if": null,
+      "quartile": null,
+      "if5": null
+    },
+    {
+      "name": "Journal of Molecular Graphics and Modelling",
+      "count": 3,
+      "url": "https://www.sciencedirect.com/journal/journal-of-molecular-graphics-and-modelling",
       "if": null,
       "quartile": null,
       "if5": null
