@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 from .chain import RagAssistant
 from .config import settings
 from .ingest import load_index, meta_path
-from .loaders import load_profile
+from .loaders import load_latest_publications, load_profile
 from .providers import get_llm
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -66,7 +66,10 @@ def get_assistant(app: FastAPI) -> RagAssistant:
     assistant = getattr(app.state, "assistant", None)
     if assistant is None:
         store = load_index(settings)
-        profile = load_profile(settings.site_html, settings.site_url)
+        # закреплённые документы: базовые факты и свежие статьи доступны в каждом ответе
+        profile = load_profile(settings.site_html, settings.site_url) + load_latest_publications(
+            settings.publications_json, settings.site_url
+        )
         assistant = app.state.assistant = RagAssistant(store, get_llm(settings), settings, pinned_docs=profile)
         log.info("RAG-ассистент готов: LLM=%s/%s", settings.llm_provider, settings.llm_model)
     return assistant

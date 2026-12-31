@@ -13,7 +13,17 @@ from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from app import ingest, main
 from app.chain import RagAssistant, detect_language, format_context
 from app.config import settings
-from app.loaders import load_cv, load_markdown_posts, load_profile, load_publications, load_reviews, load_site_sections, load_talks
+from app.loaders import (
+    load_cv,
+    load_latest_publications,
+    load_markdown_posts,
+    load_profile,
+    load_publications,
+    load_publications_by_year,
+    load_reviews,
+    load_site_sections,
+    load_talks,
+)
 
 POST = """---
 title: Как я построил RAG для банка
@@ -105,8 +115,31 @@ def test_publications_become_separate_sources():
 
 
 def test_reviews_summary():
+    import json
+
+    data = json.loads(settings.reviews_json.read_text(encoding="utf-8"))
+    total = sum(j["count"] for j in data["journals"])
     [doc] = load_reviews(settings.reviews_json, settings.site_url)
-    assert "48" in doc.page_content and "Scientific Reports: 5" in doc.page_content
+    assert f"{total} подтверждённых рецензий" in doc.page_content
+    assert f"в {len(data['journals'])} международных журналах" in doc.page_content
+
+
+def test_publications_by_year_newest_first():
+    import json
+
+    pubs = json.loads(settings.publications_json.read_text(encoding="utf-8"))
+    newest = max(p["year"] for p in pubs)
+    docs = load_publications_by_year(settings.publications_json, settings.site_url)
+    assert [d.metadata["date"] for d in docs][0] == str(newest)
+    assert sum(d.page_content.count("\n- ") for d in docs) == len(pubs)
+
+
+def test_latest_publications_pinned_doc():
+    [doc] = load_latest_publications(settings.publications_json, settings.site_url)
+    assert doc.metadata["doc_id"] == "site:latest-publications"
+    # самая свежая статья (дописана в начало файла) должна быть названа явно
+    assert "Самая последняя статья / the most recent paper: «Перспективная модель" in doc.page_content
+    assert doc.page_content.index("2026") < doc.page_content.index("2025")
 
 
 def test_talks_summary():

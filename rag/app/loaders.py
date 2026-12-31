@@ -348,6 +348,83 @@ def load_publications(json_path: Path) -> list[Document]:
     return docs
 
 
+def _pub_line(pub: dict) -> str:
+    venue = ", ".join(part for part in (pub["venue"], pub.get("details", "")) if part)
+    line = f"- {pub['title']} — {venue} ({pub['year']})"
+    if pub.get("index"):
+        line += f" [{', '.join(pub['index'])}]"
+    if pub.get("doi"):
+        line += f", DOI: {pub['doi']}"
+    return line
+
+
+def _pubs_newest_first(json_path: Path) -> list[dict]:
+    import json
+
+    # сортировка устойчивая: внутри года сохраняется порядок файла (свежие статьи дописываются в начало)
+    return sorted(json.loads(json_path.read_text(encoding="utf-8")), key=lambda p: -p["year"])
+
+
+def load_publications_by_year(json_path: Path, site_url: str) -> list[Document]:
+    """Хронологический обзор публикаций по годам: отвечает на «последняя статья», «что вышло в 2024» и т. п.
+
+    Поиск по смыслу не находит «самую новую» статью среди отдельных документов, поэтому нужен
+    документ, где статьи перечислены по датам."""
+    if not json_path.is_file():
+        return []
+    by_year: dict[int, list[str]] = {}
+    for pub in _pubs_newest_first(json_path):
+        by_year.setdefault(pub["year"], []).append(_pub_line(pub))
+    docs = []
+    for year in sorted(by_year, reverse=True):
+        docs.append(
+            Document(
+                page_content=f"Публикации Олега Тинькова за {year} год, {len(by_year[year])} шт. "
+                f"(Oleg Tinkov's publications in {year}), самые свежие первыми:\n" + "\n".join(by_year[year]),
+                metadata={
+                    "source_type": "site",
+                    "title": f"Научная работа — Публикации, {year}",
+                    "url": f"{site_url.rstrip('/')}/#research",
+                    "date": str(year),
+                    "tags": "",
+                    "doc_id": f"site:publications-{year}",
+                    "source": json_path.name,
+                },
+            )
+        )
+    return docs
+
+
+def load_latest_publications(json_path: Path, site_url: str, n: int = 5) -> list[Document]:
+    """Несколько самых свежих публикаций — добавляются в контекст каждого запроса, как и профиль."""
+    if not json_path.is_file():
+        return []
+    pubs = _pubs_newest_first(json_path)
+    if not pubs:
+        return []
+    lines = [
+        "Последние (самые свежие) публикации Олега Тинькова, от новых к старым / "
+        "Oleg Tinkov's latest publications, newest first:",
+        f"Всего публикаций на сайте / total publications: {len(pubs)}. "
+        f"Самая последняя статья / the most recent paper: «{pubs[0]['title']}» ({pubs[0]['year']}).",
+        *(_pub_line(p) for p in pubs[:n]),
+    ]
+    return [
+        Document(
+            page_content="\n".join(lines),
+            metadata={
+                "source_type": "site",
+                "title": "Научная работа — последние публикации",
+                "url": f"{site_url.rstrip('/')}/#research",
+                "date": str(pubs[0]["year"]),
+                "tags": "",
+                "doc_id": "site:latest-publications",
+                "source": json_path.name,
+            },
+        )
+    ]
+
+
 def load_reviews(json_path: Path, site_url: str) -> list[Document]:
     """Рецензирование: один документ со списком журналов и числом рецензий."""
     if not json_path.is_file():
@@ -437,6 +514,7 @@ def load_all(s: Settings) -> list[Document]:
         *load_site_sections(s.site_html, s.site_url),
         *load_cv(s.cv_pdf, s.site_url),
         *load_publications(s.publications_json),
+        *load_publications_by_year(s.publications_json, s.site_url),
         *load_reviews(s.reviews_json, s.site_url),
         *load_talks(s.talks_json, s.site_url),
     ]
