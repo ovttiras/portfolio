@@ -213,14 +213,14 @@
     function matches(pub) {
         if (topic === "featured" ? !pub.featured : topic !== "all" && !pub.topics.includes(topic)) return false;
         if (!query) return true;
-        const haystack = [pub.title, pub.title_en || "", pub.venue, pub.venue_en || "", authorList(pub).join(" "), pub.abstract || "", pub.year].join(" ").toLowerCase();
+        const haystack = [pub.title, pub.title_en || "", pub.venue, pub.venue_en || "", authorList(pub).join(" "), (pub.authors_en || []).join(" "), pub.abstract || "", pub.year].join(" ").toLowerCase();
         return query.split(/\s+/).every((word) => haystack.includes(word));
     }
 
     function card(pub) {
         const mark = (a) => (OWNER.test(a) ? `<b>${escapeHtml(a)}</b>` : escapeHtml(a));
         const authors = pub.authors
-            ? pub.authors.map(mark).join(", ")
+            ? ((lang() === "en" && pub.authors_en) || pub.authors).map(mark).join(", ")
             : `${mark(authorList(pub)[0])}${pub.coauthors && pub.coauthors.length ? `<span class="pub-coauth">; ${t("coauthors")}</span> ${pub.coauthors.map(escapeHtml).join(", ")}` : ""}`;
         const online = /advance online/i.test(pub.details || "");
         const detailsText = pubField(pub, "details");

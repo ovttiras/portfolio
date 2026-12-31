@@ -322,6 +322,8 @@ def load_publications(json_path: Path) -> list[Document]:
         lines = [pub["title"], authors, f"Издание / Venue: {venue} ({pub['year']})"]
         if pub.get("title_en"):
             lines.insert(1, f"English title: {pub['title_en']}")
+        if pub.get("authors_en"):
+            lines.append(f"Authors (English): {', '.join(pub['authors_en'])}")
         if pub.get("venue_en"):
             venue_en = ", ".join(part for part in (pub["venue_en"], pub.get("details_en", "")) if part)
             lines.append(f"Venue (English): {venue_en}")
