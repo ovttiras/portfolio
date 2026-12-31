@@ -117,7 +117,12 @@
     // поле может быть строкой или {ru, en}
     // название статьи на языке сайта: у русскоязычных статей может быть официальный английский перевод (title_en)
     function pubTitle(pub) {
-        return (lang() === "en" && pub.title_en) || pub.title;
+        return pubField(pub, "title");
+    }
+
+    // то же для журнала и выходных данных (venue_en, details_en)
+    function pubField(pub, key) {
+        return (lang() === "en" && pub[`${key}_en`]) || pub[key] || "";
     }
 
     function loc(value) {
@@ -208,7 +213,7 @@
     function matches(pub) {
         if (topic === "featured" ? !pub.featured : topic !== "all" && !pub.topics.includes(topic)) return false;
         if (!query) return true;
-        const haystack = [pub.title, pub.title_en || "", pub.venue, authorList(pub).join(" "), pub.abstract || "", pub.year].join(" ").toLowerCase();
+        const haystack = [pub.title, pub.title_en || "", pub.venue, pub.venue_en || "", authorList(pub).join(" "), pub.abstract || "", pub.year].join(" ").toLowerCase();
         return query.split(/\s+/).every((word) => haystack.includes(word));
     }
 
@@ -218,7 +223,8 @@
             ? pub.authors.map(mark).join(", ")
             : `${mark(authorList(pub)[0])}${pub.coauthors && pub.coauthors.length ? `<span class="pub-coauth">; ${t("coauthors")}</span> ${pub.coauthors.map(escapeHtml).join(", ")}` : ""}`;
         const online = /advance online/i.test(pub.details || "");
-        const details = (pub.details || "").replace(/\.?\s*Advance online publication/i, "").trim();
+        const detailsText = pubField(pub, "details");
+        const details = detailsText.replace(/\.?\s*Advance online publication/i, "").trim();
         const badges = [
             online ? `<span class="pub-badge">${t("online")}</span>` : "",
             t("types")[pub.type] ? `<span class="pub-badge">${t("types")[pub.type]}</span>` : "",
@@ -237,7 +243,7 @@
         li.className = "pub";
         li.innerHTML = `
             <article class="pub-card">
-                <div class="pub-meta"><span class="pub-venue">${escapeHtml(pub.venue)}</span>${details ? `<span class="pub-details">${escapeHtml(details)}</span>` : ""}${badges}</div>
+                <div class="pub-meta"><span class="pub-venue">${escapeHtml(pubField(pub, "venue"))}</span>${details ? `<span class="pub-details">${escapeHtml(details)}</span>` : ""}${badges}</div>
                 <h3 class="pub-title">${doiUrl ? `<a href="${doiUrl}" target="_blank" rel="noopener">${escapeHtml(pubTitle(pub))}</a>` : escapeHtml(pubTitle(pub))}</h3>
                 <p class="pub-authors">${authors}</p>
                 <div class="pub-footer">
