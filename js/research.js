@@ -115,6 +115,11 @@
     const $ = (sel) => section.querySelector(sel);
 
     // поле может быть строкой или {ru, en}
+    // название статьи на языке сайта: у русскоязычных статей может быть официальный английский перевод (title_en)
+    function pubTitle(pub) {
+        return (lang() === "en" && pub.title_en) || pub.title;
+    }
+
     function loc(value) {
         if (value && typeof value === "object") return value[lang()] || value.ru || value.en || "";
         return value || "";
@@ -203,7 +208,7 @@
     function matches(pub) {
         if (topic === "featured" ? !pub.featured : topic !== "all" && !pub.topics.includes(topic)) return false;
         if (!query) return true;
-        const haystack = [pub.title, pub.venue, authorList(pub).join(" "), pub.abstract || "", pub.year].join(" ").toLowerCase();
+        const haystack = [pub.title, pub.title_en || "", pub.venue, authorList(pub).join(" "), pub.abstract || "", pub.year].join(" ").toLowerCase();
         return query.split(/\s+/).every((word) => haystack.includes(word));
     }
 
@@ -233,7 +238,7 @@
         li.innerHTML = `
             <article class="pub-card">
                 <div class="pub-meta"><span class="pub-venue">${escapeHtml(pub.venue)}</span>${details ? `<span class="pub-details">${escapeHtml(details)}</span>` : ""}${badges}</div>
-                <h3 class="pub-title">${doiUrl ? `<a href="${doiUrl}" target="_blank" rel="noopener">${escapeHtml(pub.title)}</a>` : escapeHtml(pub.title)}</h3>
+                <h3 class="pub-title">${doiUrl ? `<a href="${doiUrl}" target="_blank" rel="noopener">${escapeHtml(pubTitle(pub))}</a>` : escapeHtml(pubTitle(pub))}</h3>
                 <p class="pub-authors">${authors}</p>
                 <div class="pub-footer">
                     <div class="pub-actions">${actions}</div>

@@ -320,6 +320,8 @@ def load_publications(json_path: Path) -> list[Document]:
             # порядок авторов неизвестен — только соавторы Олега
             authors = f"Авторы / Authors: Тиньков О.В. (Tinkov O.V.); соавторы: {', '.join(pub.get('coauthors', []))}"
         lines = [pub["title"], authors, f"Издание / Venue: {venue} ({pub['year']})"]
+        if pub.get("title_en"):
+            lines.insert(1, f"English title: {pub['title_en']}")
         if pub.get("type") == "textbook":
             lines.append("Тип: учебное пособие / Textbook")
         if pub.get("index"):
@@ -350,7 +352,8 @@ def load_publications(json_path: Path) -> list[Document]:
 
 def _pub_line(pub: dict) -> str:
     venue = ", ".join(part for part in (pub["venue"], pub.get("details", "")) if part)
-    line = f"- {pub['title']} — {venue} ({pub['year']})"
+    title = pub["title"] + (f" / {pub['title_en']}" if pub.get("title_en") else "")
+    line = f"- {title} — {venue} ({pub['year']})"
     if pub.get("index"):
         line += f" [{', '.join(pub['index'])}]"
     if pub.get("doi"):

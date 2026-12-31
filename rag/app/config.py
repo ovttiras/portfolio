@@ -79,7 +79,7 @@ class Settings:
     )
     reviews_json: Path = field(default_factory=lambda: _env_path("REVIEWS_JSON", REPO_ROOT / "data" / "reviews.json"))
     talks_json: Path = field(default_factory=lambda: _env_path("TALKS_JSON", REPO_ROOT / "data" / "talks.json"))
-    site_url: str = field(default_factory=lambda: _env("SITE_URL", "https://ovttiras.github.io/portfolio/"))
+    site_url: str = field(default_factory=lambda: _env("SITE_URL", "https://oleg-tinkov.vercel.app/"))
 
     # --- Индекс и поиск -----------------------------------------------------
     index_path: Path = field(
