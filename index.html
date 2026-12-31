@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="css/style-switcher.css?v=3">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="css/chat.css?v=10">
-    <link rel="stylesheet" href="css/research.css?v=10">
+    <link rel="stylesheet" href="css/research.css?v=12">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <!-- Замените G-XXXXXXXXXX на ваш Google Analytics ID -->
@@ -422,7 +422,19 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="certificate-item padd-15">
+                        <div class="research-body cert-filter padd-15">
+                            <div class="research-tabs cert-tabs" role="tablist">
+                            <button type="button" class="research-tab active" role="tab" aria-selected="true" data-cat="all"><i class="fas fa-layer-group"></i><span data-ru="Все" data-en="All">All</span><b class="research-count"></b></button>
+                            <button type="button" class="research-tab" role="tab" aria-selected="false" data-cat="python"><i class="fab fa-python"></i><span data-ru="Python" data-en="Python">Python</span><b class="research-count"></b></button>
+                            <button type="button" class="research-tab" role="tab" aria-selected="false" data-cat="ds"><i class="fas fa-brain"></i><span data-ru="Data Science и ML" data-en="Data Science &amp; ML">Data Science &amp; ML</span><b class="research-count"></b></button>
+                            <button type="button" class="research-tab" role="tab" aria-selected="false" data-cat="sql"><i class="fas fa-database"></i><span data-ru="SQL и базы данных" data-en="SQL &amp; Databases">SQL &amp; Databases</span><b class="research-count"></b></button>
+                            <button type="button" class="research-tab" role="tab" aria-selected="false" data-cat="dev"><i class="fas fa-code-branch"></i><span data-ru="Разработка и DevOps" data-en="Development &amp; DevOps">Development &amp; DevOps</span><b class="research-count"></b></button>
+                            <button type="button" class="research-tab" role="tab" aria-selected="false" data-cat="other"><i class="fas fa-ellipsis"></i><span data-ru="Другое" data-en="Other">Other</span><b class="research-count"></b></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="certificate-item padd-15" data-cat="dev">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="FastAPI: создание API" data-en="FastAPI: API creation">FastAPI: API creation</span></h4>
                                 <div class="certificate-img">
@@ -430,7 +442,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="sql">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="SQL Введение (Сергей Романенко)" data-en="SQL Introduction (Sergey Romanenko)">SQL Introduction (Sergey Romanenko)</span></h4>
                                 <div class="certificate-img">
@@ -438,7 +450,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="dev">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Основы Git и GitHub" data-en="Git and GitHub Basics">Git and GitHub Basics</span></h4>
                                 <div class="certificate-img">
@@ -446,7 +458,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="ООП на Python: часть 2" data-en="Python OOP: Part 2">Python OOP: Part 2</span></h4>
                                 <div class="certificate-img">
@@ -454,7 +466,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="ООП на Python: часть 1" data-en="Python OOP: Part 1">Python OOP: Part 1</span></h4>
                                 <div class="certificate-img">
@@ -462,7 +474,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="dev">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Начало работы с Docker" data-en="Getting Started with Docker">Getting Started with Docker</span></h4>
                                 <div class="certificate-img">
@@ -470,7 +482,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="ds">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Глубокое обучение в финансах" data-en="Deep Learning in Finance">Deep Learning in Finance</span></h4>
                                 <div class="certificate-img">
@@ -478,7 +490,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Объектно-ориентированное программирование на Python" data-en="Object-Oriented Programming in Python">Object-Oriented Programming in Python</span></h4>
                                 <div class="certificate-img">
@@ -486,7 +498,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Программирование на Python" data-en="Python Programming">Python Programming</span></h4>
                                 <div class="certificate-img">
@@ -494,7 +506,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="sql">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Введение в SQL" data-en="SQL Introduction">SQL Introduction</span></h4>
                                 <div class="certificate-img">
@@ -502,7 +514,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="ds">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Введение в Data Science и машинное обучение" data-en="Introduction to Data Science and Machine Learning">Introduction to Data Science and Machine Learning</span></h4>
                                 <div class="certificate-img">
@@ -510,7 +522,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="ds">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Data Science с Глебом Михайловым" data-en="Data Science with Gleb Mikhailov">Data Science with Gleb Mikhailov</span></h4>
                                 <div class="certificate-img">
@@ -518,7 +530,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Независимый курс программирования на Python" data-en="Independent Python Programming Course">Independent Python Programming Course</span></h4>
                                 <div class="certificate-img">
@@ -526,7 +538,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Добрый, добрый Python - обучающий курс от Сергея Балакирева" data-en="Kind, Kind Python - Training Course by Sergey Balakirev">Kind, Kind Python - Training Course by Sergey Balakirev</span></h4>
                                 <div class="certificate-img">
@@ -534,7 +546,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Поколение Python: курс для начинающих" data-en="Python Generation: Course for Beginners">Python Generation: Course for Beginners</span></h4>
                                 <div class="certificate-img">
@@ -542,7 +554,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="ds">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Погружение в Data Science и машинное обучение с нуля" data-en="Immersion in Data Science and Machine Learning from Scratch">Immersion in Data Science and Machine Learning from Scratch</span></h4>
                                 <div class="certificate-img">
@@ -550,7 +562,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="ds">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Основы статистики" data-en="Basics of Statistics">Basics of Statistics</span></h4>
                                 <div class="certificate-img">
@@ -558,7 +570,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="ds">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Анализ данных в R" data-en="Data Analysis in R">Data Analysis in R</span></h4>
                                 <div class="certificate-img">
@@ -566,7 +578,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="dev">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Веб-разработка для начинающих: HTML и CSS" data-en="Web Development for Beginners: HTML and CSS">Web Development for Beginners: HTML and CSS</span></h4>
                                 <div class="certificate-img">
@@ -574,7 +586,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="sql">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="KARPOV.COURSES: Симулятор SQL" data-en="KARPOV.COURSES: SQL Simulator">KARPOV.COURSES: SQL Simulator</span></h4>
                                 <div class="certificate-img">
@@ -582,7 +594,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="python">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Лучший по Python. Для всех начинающих!" data-en="The Best in Python. For All Beginners!">The Best in Python. For All Beginners!</span></h4>
                                 <div class="certificate-img">
@@ -590,7 +602,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="other">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="PRO C#. Основы программирования" data-en="PRO C#. Programming Basics">PRO C#. Programming Basics</span></h4>
                                 <div class="certificate-img">
@@ -598,7 +610,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="certificate-item padd-15">
+                        <div class="certificate-item padd-15" data-cat="other">
                             <div class="certificate-item-inner shadow-dark">
                                 <h4><span data-ru="Сертификат английского языка" data-en="English Language Certificate">English Language Certificate</span></h4>
                                 <div class="certificate-img">
@@ -917,6 +929,7 @@
     <script src="js/style-switcher.js?v=2"></script>
     <!-- AI-ассистент: укажите в data-api-url адрес развернутого бэкенда из папки rag/ -->
     <script src="js/tabs.js?v=1"></script>
+    <script src="js/certificates.js?v=1"></script>
     <script src="js/research.js?v=16"></script>
     <script src="js/chat.js?v=7" data-api-url="auto"></script>
     <script>

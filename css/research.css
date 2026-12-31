@@ -1,6 +1,7 @@
 /* ================================ Научная работа */
 .research.section,
-.portfolio.section {
+.portfolio.section,
+.certificate.section {
     --r-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --r-line: var(--bg-black-50);
     --r-surface: var(--bg-black-100);
@@ -740,5 +741,20 @@ a.rev-name:hover {
 @media (max-width: 767px) {
     .app-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Сертификаты: подвкладки-фильтры по направлениям */
+.cert-filter .research-tabs {
+    margin-bottom: 30px;
+}
+
+@media (max-width: 767px) {
+    /* шесть категорий не помещаются в одну строку — сетка 2 × 3 */
+    .research-tabs.cert-tabs {
+        display: grid;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
     }
 }
