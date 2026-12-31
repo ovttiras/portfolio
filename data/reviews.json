@@ -173,9 +173,9 @@
       "name": "Journal of Molecular Graphics and Modelling",
       "count": 3,
       "url": "https://www.sciencedirect.com/journal/journal-of-molecular-graphics-and-modelling",
-      "if": null,
-      "quartile": null,
-      "if5": null
+      "if": 3.1,
+      "quartile": "Q2",
+      "if5": 2.6
     }
   ],
   "metrics": {
